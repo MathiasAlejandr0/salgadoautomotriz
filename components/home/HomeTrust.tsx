@@ -45,10 +45,10 @@ export default function HomeTrust() {
               Ir al simulador
             </Link>
             <Link
-              href="/catalogo"
+              href="/contacto"
               className="btn btn-ghost min-h-11 px-6"
             >
-              Ver vehículos
+              Agendar visita
             </Link>
           </div>
         </div>
@@ -84,14 +84,14 @@ export default function HomeTrust() {
               ¿Listo para tu próximo vehículo?
             </h2>
             <p className="mx-auto mt-3 max-w-md text-sm text-white/55">
-              Explora el stock, simula el crédito o escribe a un asesor en Puerto Montt.
+              Simula el crédito, consigna tu auto o escribe a un asesor en Puerto Montt.
             </p>
             <div className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
               <Link
-                href="/catalogo"
+                href="/consigna"
                 className="btn btn-primary min-h-12 px-7"
               >
-                Explorar catálogo
+                Consignar mi vehículo
               </Link>
               <a
                 href={waUrl("Hola, quiero información sobre un vehículo de Salgado Automotriz.")}

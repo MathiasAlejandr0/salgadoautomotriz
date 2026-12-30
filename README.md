@@ -6,7 +6,6 @@ Sitio web Next.js + Tailwind + Supabase para Salgado Automotriz (Puerto Montt).
 - Next.js 16 (App Router). La protección de `/admin` vive en `proxy.ts` (en esta versión `middleware.ts` quedó obsoleto).
 - Tailwind CSS v4
 - Supabase (Auth, Postgres, Storage)
-- Inventario público: pestaña de Google Sheets + fotos de Drive (`lib/inventory/`)
 - Deploy: Vercel + Cloudflare
 
 ## Desarrollo
@@ -25,11 +24,11 @@ Sin Supabase, y solo en `next dev`, el sitio usa datos demo. En producción (`ne
 
 ## Rutas públicas
 - `/` Home
-- `/catalogo` Inventario
-- `/catalogo/detalle/[slug]` Ficha
 - `/financiamiento` Simulador
 - `/consigna` Consignación
 - `/nosotros` · `/contacto`
+
+Las rutas antiguas `/catalogo` y `/catalogo/detalle/*` redirigen al inicio.
 
 ## Admin
 - `/admin/login` — Supabase Auth. El usuario debe tener `app_metadata.is_admin = true` (o `role = "admin"`).
@@ -38,7 +37,7 @@ Sin Supabase, y solo en `next dev`, el sitio usa datos demo. En producción (`ne
 - `/admin/leads` Contacto, consignación y financiamiento
 - `/admin/resenas` Testimonios
 
-El catálogo público sigue saliendo de la planilla mientras la tabla `vehicles` esté vacía. En cuanto haya filas en Supabase, el sitio muestra esas filas.
+El catálogo público y la lectura automática de la planilla de Google Sheets / Drive están detenidos.
 
 ## Supabase
 Migraciones en `supabase/migrations/`, en este orden:

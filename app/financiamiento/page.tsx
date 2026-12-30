@@ -6,10 +6,7 @@ import { WhatsAppFloat } from "@/components/shared/WhatsAppCTA";
 import FinancingCalculator, {
   FinancingTrustCards,
 } from "@/components/financiamiento/FinancingCalculator";
-import { getVehicles } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
-
-export const revalidate = 600;
 
 export const metadata: Metadata = pageMetadata({
   title: "Financiamiento",
@@ -20,9 +17,7 @@ export const metadata: Metadata = pageMetadata({
 const SHOWROOM =
   "https://images.unsplash.com/photo-1563720223185-11003d516935?w=1600&q=85";
 
-export default async function FinanciamientoPage() {
-  const vehicles = await getVehicles();
-
+export default function FinanciamientoPage() {
   return (
     <>
       <Header />
@@ -42,7 +37,7 @@ export default async function FinanciamientoPage() {
 
           <div className="relative mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-              <FinancingCalculator vehicles={vehicles} />
+              <FinancingCalculator />
               <div className="order-first lg:order-last lg:pl-2">
                 <h1 className="mb-5 text-4xl font-black leading-[1.05] tracking-tight md:text-5xl lg:text-[3.25rem]">
                   <span className="text-white">Financiamiento claro.</span>
