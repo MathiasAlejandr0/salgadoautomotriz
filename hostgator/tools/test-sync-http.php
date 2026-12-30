@@ -136,7 +136,7 @@ check(str_contains($index, 'h_sync_run()') && str_contains($index, 'h_sync_statu
 
 $sync = (string) file_get_contents(dirname(__DIR__) . '/api/_cron/sync.php');
 check(str_contains($sync, 'function salgado_sync_main()'), 'salgado_sync_main existe');
-check(str_contains($sync, 'exit(salgado_sync_main())'), 'el CLI termina con el código de la corrida');
+check(str_contains($sync, 'La sincronización automática de la planilla y Drive está detenida.'), 'el CLI ya no corre el sync');
 check(str_contains($sync, 'http_response_code(403)'), 'el script CLI sigue respondiendo 403 si se abre por la web');
 check(str_contains($sync, 'SCRIPT_FILENAME'), 'el 403 solo aplica cuando el script es la entrada');
 check(str_contains($sync, 'salgado_sync_unlock_approved'), 'sync.php ejecuta el desbloqueo único');
@@ -147,12 +147,11 @@ check(str_contains($ht, 'RewriteRule ^api/(.+)$ api/index.php'), '/api/sync cae 
 
 $wf = (string) file_get_contents(dirname(__DIR__, 2) . '/.github/workflows/sync-inventario.yml');
 check(str_contains($wf, 'secrets.SYNC_CRON_SECRET'), 'el workflow de sync usa el secreto de GitHub');
-check(str_contains($wf, 'cron:'), 'el workflow de sync está programado');
+check(!preg_match('/^\s+schedule:/m', $wf), 'el workflow de sync ya no tiene cron activo');
 check(!preg_match('/echo\s+["\']\$\{?SYNC_CRON_SECRET/', $wf), 'el workflow de sync no imprime el valor del secreto');
 
 $dwf = (string) file_get_contents(dirname(__DIR__, 2) . '/.github/workflows/deploy-hostgator.yml');
-check(str_contains($dwf, 'sync-secret.sha256'), 'el deploy genera el hash SHA-256 para sync HTTP');
-check(str_contains($dwf, '/api/sync?full=1'), 'el deploy dispara sync completo al terminar');
+check(!str_contains($dwf, '/api/sync?full=1'), 'el deploy ya no dispara sync al terminar');
 check(!preg_match('/echo\s+["\']\$\{?SYNC_CRON_SECRET/', $dwf), 'el deploy no imprime el valor del secreto');
 
 // 4b. SQL de status sin archived_at = '' y corrida colgada antigua no queda running=true.
@@ -169,7 +168,7 @@ $staleStatus = salgado_sync_build_status($pdoStale, false);
 check($staleStatus['running'] === false, 'una corrida colgada antigua sin flock no queda running=true');
 
 check(str_contains($wf, 'Accept-Language:'), 'workflow sync envía Accept-Language para ModSecurity');
-check(str_contains($dwf, 'Accept-Language:'), 'workflow deploy envía Accept-Language para ModSecurity');
+check(!str_contains($dwf, 'Disparar sync completo post-deploy'), 'el deploy ya no llama a /api/sync');
 
 @unlink($cfg);
 putenv('SALGADO_CONFIG');

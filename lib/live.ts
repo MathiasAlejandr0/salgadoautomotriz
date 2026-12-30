@@ -1,29 +1,8 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import type { VehicleWithImages } from "@/types/database";
 
-/**
- * Inventario vivo desde el backend PHP (/api/vehicles). El HTML viene con los
- * datos del build; apenas carga la página se reemplazan por los de MySQL.
- */
+/** El catálogo público ya no se refresca desde /api/vehicles. */
 export function useLiveVehicles(initial: VehicleWithImages[]): VehicleWithImages[] {
-  const [vehicles, setVehicles] = useState(initial);
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/vehicles", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!cancelled && data && Array.isArray(data.vehicles) && data.vehicles.length) {
-          setVehicles(data.vehicles);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-  return vehicles;
+  return initial;
 }
 
 function csrfToken(): string {

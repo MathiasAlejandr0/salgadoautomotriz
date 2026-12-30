@@ -10,7 +10,7 @@ export default function HomeFinalCta() {
       </p>
       <h2 className="mb-4 text-3xl font-black text-white md:text-4xl">Hablemos ahora</h2>
       <p className="mx-auto mb-8 max-w-md text-sm text-white/55">
-        Escríbenos por WhatsApp o revisa el inventario completo. Estamos para ayudarte.
+        Escríbenos por WhatsApp o agenda una visita. Estamos para ayudarte.
       </p>
       <div className="flex flex-col justify-center gap-3 sm:flex-row">
         <a
@@ -22,10 +22,10 @@ export default function HomeFinalCta() {
           <MessageCircle size={18} /> Escribir por WhatsApp
         </a>
         <Link
-          href="/catalogo"
+          href="/contacto"
           className="btn btn-ghost px-7"
         >
-          Ver inventario <ArrowRight size={16} />
+          Agendar visita <ArrowRight size={16} />
         </Link>
       </div>
     </section>

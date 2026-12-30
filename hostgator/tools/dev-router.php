@@ -23,9 +23,8 @@ if ($path !== '/' && str_ends_with($path, '/')) {
 if ($path === '/') {
     $path = '/index.html';
 }
-if (preg_match('#^/catalogo/detalle/[a-z0-9-]+(\.html|/index\.html)?$#', $path)) {
-    // Igual que .htaccess: la ficha la decide PHP (publicada, vendida o 404).
-    require $root . '/api/index.php';
+if (preg_match('#^/(catalogo(\.html|/.*)?|comparador(\.html)?)$#', $path)) {
+    header('Location: /', true, 301);
     return true;
 }
 if (!is_file($root . $path) && is_file($root . $path . '.html')) {

@@ -1,11 +1,10 @@
-# Clasifica portadas con CLIP en un runner gratis. No se dispara solo al
-# pushear hostgator (eso desplegaría). Se corre a mano o en cron semanal
-# y deja el auto_covers.json como artefacto para revisarlo y commitearlo.
+# Clasifica portadas con CLIP. El cron semanal quedó comentado: la lectura
+# automática de Drive está detenida. Se puede correr a mano si hace falta.
 name: Elegir portadas
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 11 * * 1'
+  # schedule:
+  #   - cron: '0 11 * * 1'
 jobs:
   choose:
     runs-on: ubuntu-latest

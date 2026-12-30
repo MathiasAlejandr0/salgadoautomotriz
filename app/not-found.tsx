@@ -26,8 +26,8 @@ export default function NotFound() {
           Esta página no existe
         </h1>
         <p className="mb-10 max-w-md text-sm leading-relaxed text-white/55">
-          El enlace puede estar mal escrito o el vehículo ya no está publicado.
-          Vuelve al inicio o revisa el inventario.
+          El enlace puede estar mal escrito o la página ya no está publicada.
+          Vuelve al inicio o escríbenos.
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link
@@ -37,10 +37,10 @@ export default function NotFound() {
             <Home size={16} /> Ir al inicio
           </Link>
           <Link
-            href="/catalogo"
+            href="/contacto"
             className="btn btn-ghost"
           >
-            Ver inventario <ArrowRight size={16} />
+            Ir a contacto <ArrowRight size={16} />
           </Link>
           <a
             href={waUrl("Hola, llegué a una página 404 y necesito ayuda")}

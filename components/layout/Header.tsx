@@ -10,9 +10,8 @@ import Logo from "./Logo";
 import SocialIcons from "@/components/shared/SocialIcons";
 
 const NAV_LINKS = [
-  { href: "/catalogo", label: "Catálogo" },
+  { href: "/financiamiento", label: "Financiamiento" },
   { href: "/consigna", label: "Consigna tu vehículo" },
-  { href: "/comparador", label: "Comparador" },
   { href: "/nosotros", label: "Nosotros" },
   { href: "/contacto", label: "Contacto" },
 ];

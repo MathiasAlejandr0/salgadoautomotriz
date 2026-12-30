@@ -274,6 +274,11 @@ function h_sync_status(): void
 
 function h_sync_run(): void
 {
+    json_out(['ok' => false, 'accepted' => false, 'error' => 'La sincronización automática está detenida'], 410);
+}
+
+function h_sync_run_legacy(): void
+{
     require_sync_secret();
     if (!rate_limit('sync-run:' . client_ip(), 15, 3600)) {
         too_many();
