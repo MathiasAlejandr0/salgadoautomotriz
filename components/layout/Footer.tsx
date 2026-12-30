@@ -23,7 +23,7 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2">
               {[
-                { href: "/catalogo", label: "Catálogo" },
+                { href: "/financiamiento", label: "Financiamiento" },
                 { href: "/consigna", label: "Consigna tu vehículo" },
                 { href: "/nosotros", label: "Nosotros" },
                 { href: "/contacto", label: "Contacto" },

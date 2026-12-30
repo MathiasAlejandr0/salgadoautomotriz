@@ -91,26 +91,15 @@ function vehicle_by_public_slug(string $slug): ?array
 function h_public_vehicles(): void
 {
     header('Cache-Control: public, max-age=60');
-    $vehicles = [];
-    foreach (published_identity() as $item) {
-        $vehicles[] = public_vehicle($item['row'], prefer_static_slug($item['row'], $item['slug']));
-    }
     http_response_code(200);
     header('Content-Type: application/json; charset=utf-8');
-    echo json_encode(['vehicles' => $vehicles], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    echo json_encode(['vehicles' => []], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
 }
 
 function h_public_vehicle(string $slug): void
 {
-    $slug = strtolower($slug);
-    foreach (published_identity() as $item) {
-        // La lista publica el slug de prefer_static_slug; el detalle debe aceptarlo también.
-        $public = prefer_static_slug($item['row'], $item['slug']);
-        if ($public === $slug || $item['slug'] === $slug || in_array($slug, $item['legacy'], true)) {
-            json_out(['vehicle' => public_vehicle($item['row'], $public)]);
-        }
-    }
+    unset($slug);
     json_out(['error' => 'No encontrado'], 404);
 }
 
@@ -210,6 +199,14 @@ function sold_vehicle_page(): void
 }
 
 function h_vehicle_document(string $slug): void
+{
+    unset($slug);
+    header('Location: /', true, 301);
+    header('Cache-Control: no-cache');
+    exit;
+}
+
+function h_vehicle_document_legacy(string $slug): void
 {
     $slug = strtolower($slug);
     // Fichas vigentes: se sirve el HTML de este build solo si el auto sigue publicado.
@@ -1038,20 +1035,15 @@ function site_url(): string
     return rtrim((string) cfg('site_url', 'https://salgadoautomotriz.cl'), '/');
 }
 
-/** sitemap.xml dinámico: páginas fijas + cada auto publicado (los nuevos entran solos). */
+/** sitemap.xml: solo páginas públicas vigentes. */
 function h_sitemap(): void
 {
     $base = site_url();
-    $static = ['' => '1.0', '/catalogo' => '0.9', '/financiamiento' => '0.7', '/consigna' => '0.7', '/contacto' => '0.6', '/nosotros' => '0.5', '/comparador' => '0.5'];
+    $static = ['' => '1.0', '/financiamiento' => '0.7', '/consigna' => '0.7', '/contacto' => '0.6', '/nosotros' => '0.5'];
     $now = gmdate('Y-m-d');
     $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
     foreach ($static as $path => $prio) {
         $xml .= '<url><loc>' . esc($base . $path) . "</loc><lastmod>{$now}</lastmod><changefreq>daily</changefreq><priority>{$prio}</priority></url>\n";
-    }
-    foreach (published_identity() as $item) {
-        $mod = substr((string) $item['row']['updated_at'], 0, 10);
-        $slug = prefer_static_slug($item['row'], $item['slug']);
-        $xml .= '<url><loc>' . esc($base . '/catalogo/detalle/' . $slug) . "</loc><lastmod>{$mod}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n";
     }
     $xml .= "</urlset>\n";
     http_response_code(200);

@@ -18,6 +18,8 @@ cpSync(path.join(root, "out"), pub, { recursive: true });
 cpSync(path.join(root, "hostgator", "public"), pub, { recursive: true });
 cpSync(path.join(root, "hostgator", "api"), path.join(pub, "api"), { recursive: true });
 mkdirSync(path.join(pub, "uploads"), { recursive: true });
+// Carpeta vacía: el deploy reemplaza public_html/catalogo y borra las fichas viejas.
+mkdirSync(path.join(pub, "catalogo"), { recursive: true });
 // Next 16 exporta los segmentos RSC como carpetas (catalogo/__next.catalogo/__PAGE__.txt)
 // pero el cliente los pide con puntos (catalogo/__next.catalogo.__PAGE__.txt): sin esta
 // copia cada prefetch da 404 en Apache.

@@ -1503,8 +1503,5 @@ if (!salgado_sync_is_entry()) {
     return;
 }
 
-if (in_array('--dry-run', array_map('strval', $_SERVER['argv'] ?? []), true)) {
-    exit(salgado_sync_dry_run());
-}
-
-exit(salgado_sync_main());
+fwrite(STDERR, "La sincronización automática de la planilla y Drive está detenida.\n");
+exit(0);

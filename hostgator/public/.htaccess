@@ -29,62 +29,16 @@ AddDefaultCharset UTF-8
 
   # URL vieja con patente -> slug público, en este mismo dominio.
   # El build rellena las reglas. Si falta una, api/index.php decide 301, 410 o 404.
+  # Catálogo público retirado: las URLs antiguas vuelven al inicio.
+  RewriteRule ^catalogo/?$ / [R=301,L]
+  RewriteRule ^catalogo\.html$ / [R=301,L]
+  RewriteRule ^catalogo/.*$ / [R=301,L]
+  RewriteRule ^comparador/?$ / [R=301,L]
+  RewriteRule ^comparador\.html$ / [R=301,L]
+
   # BEGIN plate-redirects
-  RewriteRule ^catalogo/detalle/peugeot-308-2016-hyhx89$ /catalogo/detalle/peugeot-308-rojo-2016-278 [R=301,L]
-  RewriteRule ^catalogo/detalle/mg-3-2025-ttvg17$ /catalogo/detalle/mg-3-gris-2025-139 [R=301,L]
-  RewriteRule ^catalogo/detalle/mg-3-2022-sbry19$ /catalogo/detalle/mg-3-negro-2022-87 [R=301,L]
-  RewriteRule ^catalogo/detalle/toyota-hilux-4x2-rojo-2023-3$ /catalogo/detalle/toyota-hilux-4x2-rojo-2023-33 [R=301,L]
-  RewriteRule ^catalogo/detalle/hyundai-porter-blanco-2022-24$ /catalogo/detalle/hyundai-porter-blanco-2022-28 [R=301,L]
-  RewriteRule ^catalogo/detalle/ford-ranger-4x4-rojo-2023-n5f603a$ /catalogo/detalle/ford-ranger-4x4-rojo-2023-53 [R=301,L]
-  RewriteRule ^catalogo/detalle/chevrolet-tracker-2022-rzkv76$ /catalogo/detalle/chevrolet-tracker-blanco-2022-299 [R=301,L]
-  RewriteRule ^catalogo/detalle/kia-soluto-mpi-14-2024-tdbc99$ /catalogo/detalle/kia-soluto-mpi-14-blanco-2024-263 [R=301,L]
-  RewriteRule ^catalogo/detalle/hyundai-creta-su2id-cvt-2024-tsbp57$ /catalogo/detalle/hyundai-creta-su2id-cvt-plateado-2024-315 [R=301,L]
-  RewriteRule ^catalogo/detalle/kia-morning-ex-12-2021-pjzr78$ /catalogo/detalle/kia-morning-ex-12-gris-2021-333 [R=301,L]
-  RewriteRule ^catalogo/detalle/ssangyong-new-rexton-lx-4x4-20-aut-2023-spxg35$ /catalogo/detalle/ssangyong-new-rexton-lx-4x4-20-aut-azul-2023-316 [R=301,L]
-  RewriteRule ^catalogo/detalle/peugeot-partner-vu-hdi-16-2019-ldfy41$ /catalogo/detalle/peugeot-partner-vu-hdi-16-blanco-2019-322 [R=301,L]
-  RewriteRule ^catalogo/detalle/suzuki-baleno-gls-hb-14-2019-kvgk53$ /catalogo/detalle/suzuki-baleno-gls-hb-14-azul-2019-306 [R=301,L]
-  RewriteRule ^catalogo/detalle/mercedes-benz-gle-300-d-19-2022-rcrw74$ /catalogo/detalle/mercedes-benz-gle-300-d-19-blanco-2022-303 [R=301,L]
-  RewriteRule ^catalogo/detalle/maxus-c35l-20-2023-spwz24$ /catalogo/detalle/maxus-c35l-20-blanco-2023-302 [R=301,L]
-  RewriteRule ^catalogo/detalle/hyundai-accent-2017-jgrr61$ /catalogo/detalle/hyundai-accent-gris-2017-276 [R=301,L]
-  RewriteRule ^catalogo/detalle/chery-tiggo-2-glx-15-2019-lcwy56$ /catalogo/detalle/chery-tiggo-2-glx-15-gris-2019-275 [R=301,L]
-  RewriteRule ^catalogo/detalle/ford-ecosport-15-aut-2018-kksh77$ /catalogo/detalle/ford-ecosport-15-aut-rojo-2018-273 [R=301,L]
-  RewriteRule ^catalogo/detalle/jmc-vigus-plus-2022-rtgl44$ /catalogo/detalle/jmc-vigus-plus-gris-2022-258 [R=301,L]
-  RewriteRule ^catalogo/detalle/mini-cooper-s-n14-16-2007-pw4959$ /catalogo/detalle/mini-cooper-s-n14-16-biege-2007-250 [R=301,L]
-  RewriteRule ^catalogo/detalle/volkswagen-delivery-6160-2020-lyzl55$ /catalogo/detalle/volkswagen-delivery-6160-blanco-2020-217 [R=301,L]
-  RewriteRule ^catalogo/detalle/geely-new-coolray-15td-dct-gl-2025-ttvb57$ /catalogo/detalle/geely-new-coolray-15td-dct-gl-azul-2025-209 [R=301,L]
-  RewriteRule ^catalogo/detalle/nissan-x-trail-4x4-7p-cvt-2023-svwp48$ /catalogo/detalle/nissan-x-trail-4x4-7p-cvt-gris-perla-plateado-2023-166 [R=301,L]
-  RewriteRule ^catalogo/detalle/jetour-x70-2022-rdpz15$ /catalogo/detalle/jetour-x70-azul-2022-131 [R=301,L]
-  RewriteRule ^catalogo/detalle/peugeot-3008-gt-2018-kkwr33$ /catalogo/detalle/peugeot-3008-gt-azul-2018-129 [R=301,L]
-  RewriteRule ^catalogo/detalle/renault-captur-expression-15-2015-hkyw10$ /catalogo/detalle/renault-captur-expression-15-blanco-marfil-2015-118 [R=301,L]
-  RewriteRule ^catalogo/detalle/volvo-s60-t4-2014-gfxh21$ /catalogo/detalle/volvo-s60-t4-gris-2014-112 [R=301,L]
-  RewriteRule ^catalogo/detalle/peugeot-3008-15-gt-bluehdi-2023-sllg63$ /catalogo/detalle/peugeot-3008-15-gt-bluehdi-plateado-2023-108 [R=301,L]
-  RewriteRule ^catalogo/detalle/renault-clio-hb-expression-2021-pgfv54$ /catalogo/detalle/renault-clio-hb-expression-gris-titanio-2021-100 [R=301,L]
-  RewriteRule ^catalogo/detalle/chery-tiggo-8-2022-rdyd67$ /catalogo/detalle/chery-tiggo-8-blanco-2022-66 [R=301,L]
-  RewriteRule ^catalogo/detalle/great-wall-wingle-5-blanco-2020-37$ /catalogo/detalle/great-wall-wingle-5-blanco-2020-nc0bda0 [R=301,L]
-  RewriteRule ^catalogo/detalle/kia-soluto-14-2024-tfwj76$ /catalogo/detalle/kia-soluto-14-plateado-2024-342 [R=301,L]
-  RewriteRule ^catalogo/detalle/kia-morning-mpi-10-2022-rhph75$ /catalogo/detalle/kia-morning-mpi-10-blanco-2022-264 [R=301,L]
-  RewriteRule ^catalogo/detalle/hyundai-accent-hci-14-2023-sktj95$ /catalogo/detalle/hyundai-accent-hci-14-blanco-2023-341 [R=301,L]
-  RewriteRule ^catalogo/detalle/jeep-compass-sport-4x4-24-aut-2008-blzx59$ /catalogo/detalle/jeep-compass-sport-4x4-24-aut-gris-2008-340 [R=301,L]
-  RewriteRule ^catalogo/detalle/suzuki-spresso-glx-hb-10-2022-rhyd50$ /catalogo/detalle/suzuki-spresso-glx-hb-10-plateado-2022-336 [R=301,L]
-  RewriteRule ^catalogo/detalle/chevrolet-spark-lite-hb-800cc-2012-dwjs66$ /catalogo/detalle/chevrolet-spark-lite-hb-800cc-azul-2012-262 [R=301,L]
-  RewriteRule ^catalogo/detalle/hyundai-tucson-gl-20-2014-ghtd24$ /catalogo/detalle/hyundai-tucson-gl-20-blanco-2014-231 [R=301,L]
-  RewriteRule ^catalogo/detalle/foton-tm3-cargo-box-wings-2022-rrfz48$ /catalogo/detalle/foton-tm3-cargo-box-wings-blanco-2022-207 [R=301,L]
-  RewriteRule ^catalogo/detalle/volkswagen-amarok-trendline-4x4-2022-rlkf85$ /catalogo/detalle/volkswagen-amarok-trendline-4x4-blanco-candy-2022-146 [R=301,L]
-  RewriteRule ^catalogo/detalle/dongfeng-db200zh-2024-zrf009$ /catalogo/detalle/dongfeng-db200zh-blanco-2024-107 [R=301,L]
-  RewriteRule ^catalogo/detalle/chevrolet-spark-gt-lt-12-2016-hlxb59$ /catalogo/detalle/chevrolet-spark-gt-lt-12-verde-cocktail-2016-300 [R=301,L]
-  RewriteRule ^catalogo/detalle/jac-t6-2020-lwrs59$ /catalogo/detalle/jac-t6-plateado-plata-2020-280 [R=301,L]
-  RewriteRule ^catalogo/detalle/ford-edge-20-aut-2017-jrth26$ /catalogo/detalle/ford-edge-20-aut-negro-2017-179 [R=301,L]
-  RewriteRule ^catalogo/detalle/mg-zs-2024-trbx87$ /catalogo/detalle/mg-zs-gris-plata-2024-323 [R=301,L]
-  RewriteRule ^catalogo/detalle/toyota-hilux-sr-4x4-roja-2024-n009c5e$ /catalogo/detalle/toyota-hilux-sr-4x4-roja-2024-65 [R=301,L]
-  RewriteRule ^catalogo/detalle/hino-xzu-617-dc-blanco-2023-23$ /catalogo/detalle/hino-xzu-617-dc-blanco-2023-n644eaf [R=301,L]
-  RewriteRule ^catalogo/detalle/suzuki-jimny-mt-4x4-15-gris-2023-18$ /catalogo/detalle/suzuki-jimny-mt-4x4-15-gris-2023-11 [R=301,L]
-  RewriteRule ^catalogo/detalle/hyundai-gran-i10-blanco-2022-35$ /catalogo/detalle/hyundai-gran-i10-blanco-2022-89 [R=301,L]
   # END plate-redirects
 
-  # Fichas de detalle: siempre por PHP. api/index.php sirve el .html de este
-  # build solo si el auto sigue publicado y tiene foto real. Vendido: 410.
-  # En la planilla pero sin foto: 404. El .html viejo no se muestra igual.
-  RewriteRule ^catalogo/detalle/([a-z0-9-]+)(\.html|/index\.html|/)?$ api/index.php [END]
 
   # URLs limpias: /catalogo -> catalogo.html
   RewriteCond %{REQUEST_FILENAME} !-f

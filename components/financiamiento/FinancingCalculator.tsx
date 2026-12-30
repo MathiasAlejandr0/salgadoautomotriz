@@ -1,43 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Shield, Building2, Clock, MessageCircle } from "lucide-react";
 import { formatCLP } from "@/lib/utils";
-import { resolveVehicleImage } from "@/lib/images";
 import { calcCuota } from "@/lib/financing";
 import { waUrl } from "@/lib/site";
-import type { VehicleWithImages } from "@/types/database";
 
-interface Props {
-  vehicles: VehicleWithImages[];
-}
+const DEFAULT_PRICE = 10_000_000;
 
-export default function FinancingCalculator({ vehicles }: Props) {
-  const list = vehicles.length > 0 ? vehicles : [];
-  const [vehicleId, setVehicleId] = useState(list[0]?.id ?? "");
+export default function FinancingCalculator() {
+  const [price, setPrice] = useState(DEFAULT_PRICE);
   const [piePct, setPiePct] = useState(20);
   const [plazo, setPlazo] = useState(48);
 
-  const vehicle = list.find((x) => x.id === vehicleId) ?? list[0];
-  if (!vehicle) {
-    return (
-      <div className="glass-panel rounded-3xl p-6 sm:p-8">
-        <p className="text-sm text-brand-muted">
-          No hay vehículos disponibles para simular.
-        </p>
-      </div>
-    );
-  }
-
-  const pie = Math.round(vehicle.price * (piePct / 100));
-  const monto = vehicle.price - pie;
+  const safePrice = Number.isFinite(price) && price > 0 ? price : 0;
+  const pie = Math.round(safePrice * (piePct / 100));
+  const monto = Math.max(0, safePrice - pie);
   const cuota = calcCuota(monto, plazo);
-  const img = resolveVehicleImage(vehicle);
 
   const waMsg = `Hola, quiero pedir preaprobación de financiamiento:
-• ${vehicle.brand} ${vehicle.model} ${vehicle.year}
-• Precio: ${formatCLP(vehicle.price)}
+• Precio referencial: ${formatCLP(safePrice)}
 • Pie: ${formatCLP(pie)} (${piePct}%)
 • Plazo: ${plazo} meses
 • Cuota estimada: ${formatCLP(Math.round(cuota))}/mes`;
@@ -47,39 +29,35 @@ export default function FinancingCalculator({ vehicles }: Props) {
       <h2 className="mb-7 text-xl font-black text-white">Simula tu financiamiento</h2>
 
       <div className="mb-7">
-        <label className="mb-2 block text-xs font-medium text-brand-muted">
-          1. Elige el vehículo
+        <label htmlFor="precio-financiamiento" className="mb-2 block text-xs font-medium text-brand-muted">
+          1. Precio referencial del vehículo
         </label>
-        <div className="relative">
-          <div className="absolute left-2.5 top-1/2 h-8 w-11 -translate-y-1/2 overflow-hidden rounded-md border border-white/10">
-            <Image src={img} alt="" fill className="object-cover" sizes="44px" />
-          </div>
-          <select
-            value={vehicle.id}
-            onChange={(e) => setVehicleId(e.target.value)}
-            className="w-full appearance-none rounded-xl border border-brand-border bg-brand-bg py-3.5 pl-16 pr-4 text-sm text-white outline-none focus:border-brand-accent"
-          >
-            {list.map((x) => (
-              <option key={x.id} value={x.id}>
-                {x.brand} {x.model} {x.year} · {x.category}
-              </option>
-            ))}
-          </select>
-        </div>
+        <input
+          id="precio-financiamiento"
+          type="number"
+          min={1_000_000}
+          step={100_000}
+          value={price}
+          onChange={(e) => setPrice(Number(e.target.value))}
+          className="w-full rounded-xl border border-brand-border bg-brand-bg px-4 py-3.5 text-sm text-white outline-none focus:border-brand-accent"
+        />
+        <p className="mt-2 text-xs text-brand-muted">{formatCLP(safePrice)}</p>
       </div>
 
       <div className="mb-7">
         <div className="mb-3 flex justify-between">
-          <label className="text-xs font-medium text-brand-muted">2. Pie / enganche</label>
+          <label htmlFor="pie-financiamiento" className="text-xs font-medium text-brand-muted">2. Pie / enganche</label>
           <span className="text-sm font-bold text-brand-accent">{formatCLP(pie)}</span>
         </div>
         <input
+          id="pie-financiamiento"
           type="range"
           min={10}
           max={50}
           step={5}
           value={piePct}
           onChange={(e) => setPiePct(Number(e.target.value))}
+          aria-valuetext={`${piePct} por ciento`}
           className="range-premium"
           style={{ ["--pct" as string]: `${((piePct - 10) / 40) * 100}%` }}
         />
@@ -92,16 +70,18 @@ export default function FinancingCalculator({ vehicles }: Props) {
 
       <div className="mb-8">
         <div className="mb-3 flex justify-between">
-          <label className="text-xs font-medium text-brand-muted">3. Plazo</label>
+          <label htmlFor="plazo-financiamiento" className="text-xs font-medium text-brand-muted">3. Plazo</label>
           <span className="text-sm font-bold text-brand-accent">{plazo} meses</span>
         </div>
         <input
+          id="plazo-financiamiento"
           type="range"
           min={12}
           max={72}
           step={12}
           value={plazo}
           onChange={(e) => setPlazo(Number(e.target.value))}
+          aria-valuetext={`${plazo} meses`}
           className="range-premium"
           style={{ ["--pct" as string]: `${((plazo - 12) / 60) * 100}%` }}
         />

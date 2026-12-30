@@ -651,9 +651,6 @@ function Inventory({ vehicles, onChange }: { vehicles: AdminVehicle[]; onChange:
                               <button type="button" onClick={() => remove(v)} className="rounded-lg bg-red-500/10 px-2 py-1 text-xs text-red-300 hover:bg-red-500 hover:text-white">
                                 Eliminar
                               </button>
-                              <Link href={`/catalogo/detalle/${v.slug}`} target="_blank" className="rounded-lg bg-white/5 px-2.5 py-1 text-xs text-[#00BCFE]">
-                                Ficha
-                              </Link>
                             </div>
                           </td>
                         </tr>

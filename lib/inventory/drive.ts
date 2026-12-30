@@ -32,14 +32,8 @@ export function driveImageUrl(fileId: string): string {
 }
 
 export async function listDriveFolder(folderId: string): Promise<DriveEntry[]> {
-  const url = `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(folderId)}`;
-  const res = await fetch(url, {
-    headers: { "User-Agent": "SalgadoAutomotriz/1.0" },
-    signal: AbortSignal.timeout(20_000),
-    next: { revalidate: 600 },
-  });
-  if (!res.ok) throw new Error(`Drive respondió ${res.status}`);
-  return parseDriveListing(await res.text());
+  void folderId;
+  throw new Error("La lectura automática de fotos en Drive está detenida");
 }
 
 export async function photoUrlsForFolder(folderId: string, limit = 10): Promise<string[]> {

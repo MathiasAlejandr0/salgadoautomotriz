@@ -1,5 +1,3 @@
-import { parseCsv } from "@/lib/csv";
-
 const FALLBACK_SHEET_ID = "1BG2uR6APbXEMvVvRmdR-Nn0Vko6eobJ6Xam0XX41Ldc";
 const DEFAULT_TAB = "SALGADO AUTOMOTRIZ";
 const DEFAULT_DRIVE_FOLDER = "1T_FkTaF9rFf97kM14MvdYzJHSYg-WLgo";
@@ -317,22 +315,5 @@ function parseShiftedStockRow(row: unknown[], yearNow: number): SheetVehicle | n
 }
 
 export async function fetchSalgadoSheet(): Promise<{ vehicles: SheetVehicle[]; driveFolderId: string | null }> {
-  const tab = sheetTabName();
-  const url = `https://docs.google.com/spreadsheets/d/${sheetId()}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
-  const res = await fetch(url, {
-    headers: { "User-Agent": "SalgadoAutomotriz/1.0" },
-    next: { revalidate: 600 },
-  });
-  if (!res.ok) throw new Error(`Sheets respondió ${res.status}`);
-  const text = await res.text();
-  const head = text.slice(0, 120).toLowerCase();
-  if (head.includes("<html") || head.includes("<!doctype")) {
-    throw new Error("La planilla no está compartida como lectura pública");
-  }
-  const rows = parseCsv(text);
-  const parsed = parseSalgadoRows(rows);
-  if (!parsed.vehicles.length && !rows.some((row) => row.some((cell) => fold(cell).includes("PATENTE")))) {
-    throw new Error(`No está la pestaña ${tab}`);
-  }
-  return parsed;
+  throw new Error("La lectura automática de la planilla está detenida");
 }

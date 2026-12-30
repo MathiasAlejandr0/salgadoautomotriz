@@ -1,9 +1,8 @@
 # Deploy automático a HostGator por FTPS en cada push a la rama hostgator.
 # Secrets requeridos (Settings > Secrets and variables > Actions):
-#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, SYNC_CRON_SECRET
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
 # La config con credenciales (salgado-config.php) vive FUERA de public_html y nunca se sube.
-# El deploy escribe solo el hash SHA-256 de SYNC_CRON_SECRET en api/_lib/sync-secret.sha256
-# (bloqueado por .htaccess) para disparar el sync sin editar salgado-config.php a mano.
+# El sync de planilla/Drive quedó detenido: este workflow ya no dispara /api/sync.
 # El sync con state file solo borra archivos que ESE action subió antes. Un index.html
 # de un export anterior (o un chunk de /_next que nunca entró al state) se queda y
 # el HTML viejo apunta a un CSS que ya no existe.
@@ -108,9 +107,8 @@ jobs:
             **/.git*
             **/.git*/**
 
-      # Borra fichas que este build ya no genera (p. ej. slug/index.html del 26-10)
-      # y sube las nuevas, incluido el index.html espejo del HTML vigente.
-      - name: Reemplazar catalogo (borra HTML de detalle que ya no está)
+      # Vacía public_html/catalogo para borrar las fichas HTML que ya no se publican.
+      - name: Vaciar catalogo publicado
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -124,113 +122,3 @@ jobs:
           exclude: |
             **/.git*
             **/.git*/**
-
-      - name: Disparar sync completo post-deploy
-        env:
-          SYNC_CRON_SECRET: ${{ secrets.SYNC_CRON_SECRET }}
-        run: |
-          set -euo pipefail
-          BASE="https://salgadoautomotriz.cl"
-          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          trigger_sync() {
-            local code=""
-            local attempt=1
-            while [ "$attempt" -le 4 ]; do
-              echo "Intento $attempt de POST /api/sync?full=1"
-              set +e
-              code=$(curl -sS -o /tmp/sync-post.json -w "%{http_code}" \
-                --connect-timeout 20 --max-time 90 \
-                -X POST \
-                -H "Authorization: Bearer ${SYNC_CRON_SECRET}" \
-                -H "Accept: */*" \
-                -H "Accept-Language: es-CL,es;q=0.9" \
-                -H "Content-Type: application/json" \
-                -H "User-Agent: ${UA}" \
-                -d '{"full":true}' \
-                "$BASE/api/sync?full=1")
-              curl_ok=$?
-              set -e
-              if [ "$curl_ok" -eq 0 ] && [ "$code" != "502" ] && [ "$code" != "503" ] && [ "$code" != "504" ]; then
-                break
-              fi
-              echo "HTTP=$code curl=$curl_ok, reintento en 10s"
-              attempt=$((attempt + 1))
-              sleep 10
-            done
-            echo "HTTP $code"
-            if [ "$code" != "202" ] && [ "$code" != "409" ]; then
-              cat /tmp/sync-post.json || true
-              exit 1
-            fi
-          }
-          wait_sync() {
-            for i in $(seq 1 60); do
-              sleep 15
-              set +e
-              scode=$(curl -sS -o /tmp/sync-status.json -w "%{http_code}" \
-                --connect-timeout 20 --max-time 30 \
-                -H "Authorization: Bearer ${SYNC_CRON_SECRET}" \
-                -H "Accept: */*" \
-                -H "Accept-Language: es-CL,es;q=0.9" \
-                -H "User-Agent: ${UA}" \
-                "$BASE/api/sync/status")
-              set -e
-              if [ "$scode" != "200" ]; then
-                echo "status HTTP $scode, se reintenta"
-                continue
-              fi
-              set +e
-              python3 - <<'PY'
-          import json,sys
-          d=json.load(open("/tmp/sync-status.json"))
-          run=d.get("last_run") or {}
-          def_stocks=d.get("deferred_stocks") or []
-          print("running={0} ok={1} finished={2} pub={3} sin_carpeta={4} bloqueados={5} incompletos={6} dif={7} msg={8}".format(
-              d.get("running"), run.get("ok"), run.get("finished_at"),
-              d.get("published"), d.get("missing_drive_folder_count"),
-              d.get("locked_count"), d.get("incomplete_count"), len(def_stocks), run.get("message")))
-          if d.get("running"):
-              sys.exit(2)
-          if run and not run.get("finished_at"):
-              print("La corrida terminó sin cierre (posible timeout o muerte de proceso)")
-              sys.exit(3)
-          if run.get("finished_at") and run.get("ok") is False:
-              sys.exit(3)
-          if run.get("finished_at"):
-              sys.exit(4 if def_stocks else 0)
-          sys.exit(2)
-          PY
-              st=$?
-              set -e
-              if [ "$st" -eq 0 ]; then
-                echo "Sync post-deploy completado sin pendientes"
-                return 0
-              fi
-              if [ "$st" -eq 4 ]; then
-                echo "Sync completado con lotes pendientes"
-                return 4
-              fi
-              if [ "$st" -eq 3 ]; then
-                echo "El sync post-deploy falló"
-                return 1
-              fi
-            done
-            echo "El sync sigue corriendo tras 15 minutos"
-            return 1
-          }
-          for pass in 1 2 3 4; do
-            echo "=== Pasada $pass de sync post-deploy ==="
-            trigger_sync
-            set +e
-            wait_sync
-            wst=$?
-            set -e
-            if [ "$wst" -eq 0 ]; then
-              exit 0
-            fi
-            if [ "$wst" -eq 4 ] && [ "$pass" -lt 4 ]; then
-              echo "Se dispara siguiente pasada para fotos diferidas"
-              continue
-            fi
-            exit 1
-          done
