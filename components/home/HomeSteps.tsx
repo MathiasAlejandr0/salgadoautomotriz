@@ -10,8 +10,8 @@ const STEPS = [
   {
     n: "01",
     icon: ClipboardList,
-    title: "Explora el stock",
-    desc: "Filtra vehículos publicados con ficha clara y fotos reales.",
+    title: "Escríbenos",
+    desc: "Cuéntanos qué buscas o si quieres consignar tu vehículo.",
   },
   {
     n: "02",
@@ -42,7 +42,7 @@ export default function HomeSteps() {
             Proceso
           </p>
           <h2 className="text-[1.85rem] font-black tracking-tight text-white md:text-[2.15rem]">
-            Del catálogo al showroom
+            Del primer mensaje al showroom
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-[15px] text-white/50">
             Atención en {SITE.address}. Cuatro pasos simples.

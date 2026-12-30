@@ -61,11 +61,6 @@ export default function JsonLdCarDealer() {
         url: SITE.url,
         inLanguage: "es-CL",
         publisher: { "@id": dealerId },
-        potentialAction: {
-          "@type": "SearchAction",
-          target: `${SITE.url}/catalogo?search={search_term_string}`,
-          "query-input": "required name=search_term_string",
-        },
       },
     ],
   };

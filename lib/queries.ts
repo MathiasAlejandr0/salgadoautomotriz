@@ -1,9 +1,9 @@
 import { cache } from "react";
 import type { VehicleWithImages, Review } from "@/types/database";
-import { MOCK_REVIEWS, MOCK_VEHICLES } from "@/lib/mock-data";
+import { MOCK_REVIEWS } from "@/lib/mock-data";
 import { canUseMockFallback, isSupabaseConfigured } from "@/lib/env";
 import { createPublicClient } from "@/lib/supabase/public";
-import { annotateStock, forPublic, onSalgadoSite, type StockUnit } from "@/lib/vehicle-public";
+import { forPublic, onSalgadoSite, type StockUnit } from "@/lib/vehicle-public";
 
 export type VehicleFilters = {
   brand?: string;
@@ -36,11 +36,8 @@ function applyFilters(
 }
 
 async function loadInventory(): Promise<StockUnit[]> {
-  const { loadSalgadoCatalog } = await import("@/lib/inventory/catalog");
-  const sheet = await loadSalgadoCatalog();
-  if (sheet.length) return sheet;
-  if (!canUseMockFallback()) return [];
-  return annotateStock(MOCK_VEHICLES);
+  // El catálogo público y la lectura de la planilla quedaron detenidos.
+  return [];
 }
 
 function sortVehicles(
@@ -83,21 +80,6 @@ export async function getFeaturedVehicles(limit = 6): Promise<VehicleWithImages[
 }
 
 async function loadAllUnits(): Promise<StockUnit[]> {
-  // La planilla es la publicación. Postgres solo cubre si la planilla no respondió.
-  const sheet = await loadInventory();
-  if (sheet.length) return sheet;
-  if (!isSupabaseConfigured()) return [];
-
-  const supabase = createPublicClient();
-  const data = await fromSupabase("vehicles", async () =>
-    supabase
-      .from("vehicles")
-      .select("*, vehicle_images(*)")
-      .eq("published", true)
-      .order("created_at", { ascending: false })
-  );
-  const remote = data as VehicleWithImages[] | null;
-  if (remote && remote.length > 0) return annotateStock(remote);
   return loadInventory();
 }
 

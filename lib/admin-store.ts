@@ -79,9 +79,7 @@ function asAdmin(list: VehicleWithImages[]): AdminVehicle[] {
 /** Carga el stock de la pestaña Salgado antes de leer o editar. */
 export async function ensureAdminVehicles(): Promise<AdminVehicle[]> {
   if (vehicles) return vehicles;
-  const { loadSalgadoCatalog } = await import("@/lib/inventory/catalog");
-  const sheet = await loadSalgadoCatalog();
-  vehicles = asAdmin(sheet.length ? sheet : canUseMockFallback() ? seedVehicles() : []);
+  vehicles = asAdmin(canUseMockFallback() ? seedVehicles() : []);
   return vehicles;
 }
 

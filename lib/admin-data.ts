@@ -88,9 +88,8 @@ function dbError(error: { message: string }, fallback: string): never {
 
 function refreshCatalog(slug?: string) {
   revalidatePath("/");
-  revalidatePath("/catalogo");
   revalidatePath("/financiamiento");
-  if (slug) revalidatePath(`/catalogo/detalle/${slug}`);
+  void slug;
 }
 
 type VehicleInsert = Database["public"]["Tables"]["vehicles"]["Insert"];

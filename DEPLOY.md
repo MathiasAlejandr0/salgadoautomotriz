@@ -45,7 +45,7 @@ ALLOW_DEMO_MODE=false
 
 La nota de Google (badge y JSON-LD) solo aparece si defines rating y cantidad de reseñas reales. No dejes un 4.9 inventado.
 
-La planilla y la carpeta de Drive deben estar compartidas como lectura pública. El catálogo se revalida cada 10 minutos.
+La lectura automática de la planilla y de Drive está detenida. El sitio público ya no publica catálogo.
 
 ## 3. Vercel
 - [ ] Importar este repositorio (raíz, no una subcarpeta)
@@ -63,8 +63,8 @@ La planilla y la carpeta de Drive deben estar compartidas como lectura pública.
 - [ ] No desactivar los security headers que ya manda Next (CSP, HSTS, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`)
 
 ## 5. Post-deploy QA
-- [ ] Home, logo y buscador
-- [ ] Catálogo y ficha con WhatsApp del vehículo
+- [ ] Home y logo
+- [ ] `/catalogo` redirige al inicio
 - [ ] Contacto guarda un lead y aparece en `/admin/leads` (no datos de ejemplo)
 - [ ] Consigna guarda en `contact_leads` sin correo inventado, o falla con 503 si no hay Supabase ni Resend
 - [ ] Admin login rechaza cuentas sin `is_admin`
